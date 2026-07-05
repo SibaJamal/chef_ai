@@ -1,0 +1,51 @@
+name: chef_ai
+description: "AI Meal Planner app."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  flutter_bloc: ^9.1.1
+  dio: ^5.8.0+1
+  go_router: ^15.1.2
+  get_it: ^8.0.3
+  json_annotation: ^4.9.0
+  equatable: ^2.0.7
+  google_fonts: ^6.2.1
+  cached_network_image: ^3.4.1
+  fpdart: ^1.1.1
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  flutter_dotenv: ^5.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^5.0.0
+  build_runner: ^2.4.15
+  json_serializable: ^6.9.5
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+    android: "launcher_icon"
+    ios: true
+    image_path: "assets/images/app_icon.png"
+    adaptive_icon_foreground: "assets/images/app_icon.png"
+    adaptive_icon_background_color: "#EDF5C7"
+    remove_alpha_ios: true
+flutter:
+  uses-material-design: true
+
+  assets:
+    - .env
+    - assets/
+    - assets/images/
+
