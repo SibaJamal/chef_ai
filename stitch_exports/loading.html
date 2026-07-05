@@ -1,0 +1,256 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Gourmet Goals - Designing your meal plan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-bright": "#f9faf6",
+            "surface-dim": "#d9dad7",
+            "surface": "#f9faf6",
+            "secondary-container": "#d5eb5e",
+            "on-tertiary": "#ffffff",
+            "inverse-primary": "#a5d0b9",
+            "inverse-surface": "#2e312f",
+            "on-secondary": "#ffffff",
+            "tertiary-container": "#00452e",
+            "surface-tint": "#3f6653",
+            "primary-container": "#1b4332",
+            "on-surface-variant": "#414844",
+            "on-secondary-container": "#5b6900",
+            "on-primary-container": "#86af99",
+            "on-primary-fixed-variant": "#274e3d",
+            "secondary-fixed-dim": "#bcd147",
+            "on-error": "#ffffff",
+            "surface-container": "#edeeea",
+            "tertiary-fixed": "#b1f0ce",
+            "primary-fixed": "#c1ecd4",
+            "on-background": "#1a1c1a",
+            "tertiary": "#002d1c",
+            "on-primary-fixed": "#002114",
+            "surface-container-high": "#e7e9e5",
+            "error-container": "#ffdad6",
+            "background": "#f9faf6",
+            "on-tertiary-container": "#75b393",
+            "on-secondary-fixed-variant": "#414b00",
+            "outline-variant": "#c1c8c2",
+            "tertiary-fixed-dim": "#95d4b3",
+            "primary-fixed-dim": "#a5d0b9",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-highest": "#e2e3df",
+            "on-tertiary-fixed": "#002114",
+            "inverse-on-surface": "#f0f1ed",
+            "secondary-fixed": "#d8ed61",
+            "on-surface": "#1a1c1a",
+            "surface-container-low": "#f3f4f0",
+            "outline": "#717973",
+            "on-secondary-fixed": "#191e00",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed-variant": "#0e5138",
+            "surface-variant": "#e2e3df",
+            "on-primary": "#ffffff",
+            "primary": "#012d1d",
+            "secondary": "#576400",
+            "on-error-container": "#93000a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "sm": "12px",
+            "base": "8px",
+            "lg": "48px",
+            "xl": "80px",
+            "margin-desktop": "64px",
+            "md": "24px",
+            "margin-mobile": "16px",
+            "xs": "4px",
+            "gutter": "24px"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "button-text": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+            "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "700"}],
+            "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    @keyframes pulse-gentle {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.8; }
+    }
+    
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes whisk-wobble {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    .animate-pulse-gentle {
+      animation: pulse-gentle 3s ease-in-out infinite;
+    }
+
+    .animate-whisk {
+      animation: whisk-wobble 0.6s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    .loader-dot {
+      animation: dot-flash 1.4s infinite linear;
+    }
+    .loader-dot:nth-child(2) { animation-delay: 0.2s; }
+    .loader-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes dot-flash {
+      0% { opacity: 0.2; }
+      20% { opacity: 1; }
+      100% { opacity: 0.2; }
+    }
+
+    .frosted-glass {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col selection:bg-secondary-container">
+<!-- TopAppBar (JSON Mapping) -->
+<header class="bg-surface dark:bg-background flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-sm fixed top-0 z-[60]">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="restaurant_menu">restaurant_menu</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">ChefAI</h1>
+</div>
+<div class="hidden md:flex gap-md items-center">
+<nav class="flex items-center gap-md">
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors px-3 py-1 rounded-full font-label-md" href="#">Explore</a>
+<a class="text-primary dark:text-primary-fixed font-bold hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors px-3 py-1 rounded-full font-label-md" href="#">Planner</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors px-3 py-1 rounded-full font-label-md" href="#">Recipes</a>
+</nav>
+<button class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant/20 active:scale-95 transition-transform">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a chef in a minimalist modern kitchen setting with clean white lighting and green accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-MAZTlF2StAgUxmg0OXoaWljUJzh3adnw-Ex38ur_6RVG9Zj1eIAbR4ZBtRF6kTNcIj-7Q9wdROzNv4WEQRjcsc3APgNczvX3aUIkGtfMGpdAYzaE7m_T85KBezCHBPeYFIlAc6kvtfBinfQ6X3TLlYgWEhTEpWzAppGBDI-3rVRZX-UEDNwwKxlayXA7FdoEEojKxAncuQJ4WjE-G389E291iz6_KSzCSraQjsE1Rjyh0gF_AcfT19BMMhVvXXa4-_lYpu64_g">
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center px-margin-mobile pt-xl pb-xl relative overflow-hidden">
+<!-- Atmospheric Background Element -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden opacity-30">
+<div class="absolute -top-[20%] -right-[10%] w-[60vw] h-[60vw] bg-secondary-container/20 rounded-full blur-[120px]"></div>
+<div class="absolute -bottom-[10%] -left-[5%] w-[40vw] h-[40vw] bg-primary/5 rounded-full blur-[100px]"></div>
+</div>
+<!-- Centered Loading State -->
+<div class="relative z-10 flex flex-col items-center max-w-md w-full text-center">
+<!-- Playful Animation Container -->
+<div class="relative w-48 h-48 mb-lg flex items-center justify-center">
+<!-- Pulse Background -->
+<div class="absolute inset-0 bg-secondary-container/40 rounded-full animate-pulse-gentle"></div>
+<div class="absolute inset-4 bg-secondary-container/20 rounded-full animate-pulse-gentle" style="animation-delay: 0.5s;"></div>
+<!-- Icon Stack -->
+<div class="relative bg-surface-container-lowest shadow-lg rounded-full w-32 h-32 flex items-center justify-center border border-primary/5">
+<div class="flex flex-col items-center gap-xs">
+<!-- Whisk Animation -->
+<div class="animate-whisk text-primary">
+<span class="material-symbols-outlined text-[48px]" style="font-variation-settings: 'wght' 300;">skillet</span>
+</div>
+<!-- Dynamic Floating Ingredients Icons -->
+<div class="absolute -top-4 -right-2 bg-secondary text-on-secondary w-10 h-10 rounded-full flex items-center justify-center shadow-md animate-bounce" style="animation-duration: 2s;">
+<span class="material-symbols-outlined text-[20px]" data-icon="nutrition">nutrition</span>
+</div>
+<div class="absolute bottom-2 -left-4 bg-primary text-on-primary w-12 h-12 rounded-full flex items-center justify-center shadow-md animate-bounce" style="animation-delay: 0.3s; animation-duration: 2.5s;">
+<span class="material-symbols-outlined text-[24px]" data-icon="eco">eco</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Loading Messaging -->
+<div class="space-y-sm">
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Designing your meal plan</h2>
+<div class="flex items-center justify-center gap-xs text-on-surface-variant font-body-lg">
+<span style="opacity: 1;" class="">Calculating macro-nutrient balance</span>
+<div class="flex gap-1">
+<span class="loader-dot w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="loader-dot w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="loader-dot w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+</div>
+</div>
+<!-- Bento-style Context Cards (Soft Appearance) -->
+<div class="mt-xl grid grid-cols-2 gap-md w-full opacity-60">
+
+
+</div>
+</div>
+</main>
+<!-- BottomNavBar (JSON Mapping) -->
+<!-- Only visible on mobile according to Shell Rules -->
+
+<!-- Desktop Active Indicator Sync -->
+<script>
+    // Lightweight script to rotate through status messages for atmosphere
+    const messages = [
+      "Curating seasonal ingredients",
+      "Calculating macro-nutrient balance",
+      "Scanning regional chef favorites",
+      "Personalizing flavor profiles"
+    ];
+    let msgIndex = 0;
+    const msgElement = document.querySelector('.font-body-lg span');
+    
+    setInterval(() => {
+      msgIndex = (msgIndex + 1) % messages.length;
+      msgElement.style.opacity = '0';
+      setTimeout(() => {
+        msgElement.innerText = messages[msgIndex];
+        msgElement.style.opacity = '1';
+      }, 300);
+    }, 3000);
+  </script>
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container/95 backdrop-blur-lg rounded-t-xl shadow-[0_-4px_6px_-1px_rgba(1,45,29,0.05)]">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-6 py-2 scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined fill-icon">calendar_today</span>
+<span class="font-label-md text-label-md">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-primary" href="#">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="font-label-md text-label-md">Recipes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-primary" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav></body></html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ChefAI - Your Meal Plan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#f0f1ed",
+                        "on-surface-variant": "#414844",
+                        "surface-variant": "#e2e3df",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#b1f0ce",
+                        "on-surface": "#1a1c1a",
+                        "primary": "#012d1d",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#00452e",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#414b00",
+                        "inverse-surface": "#2e312f",
+                        "outline-variant": "#c1c8c2",
+                        "surface-tint": "#3f6653",
+                        "on-background": "#1a1c1a",
+                        "on-secondary-container": "#5b6900",
+                        "on-secondary-fixed": "#191e00",
+                        "primary-fixed": "#c1ecd4",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#75b393",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "outline": "#717973",
+                        "on-primary-fixed": "#002114",
+                        "surface-bright": "#f9faf6",
+                        "tertiary-fixed-dim": "#95d4b3",
+                        "on-primary-fixed-variant": "#274e3d",
+                        "secondary-container": "#E9FF70", /* Zesty Lemon */
+                        "primary-container": "#1B4332", /* Forest Green */
+                        "on-error-container": "#93000a",
+                        "surface": "#f9faf6",
+                        "secondary-fixed-dim": "#bcd147",
+                        "on-tertiary-fixed-variant": "#0e5138",
+                        "secondary": "#576400",
+                        "tertiary": "#002d1c",
+                        "surface-container-highest": "#e2e3df",
+                        "inverse-primary": "#a5d0b9",
+                        "surface-container-high": "#e7e9e5",
+                        "primary-fixed-dim": "#a5d0b9",
+                        "secondary-fixed": "#d8ed61",
+                        "on-primary-container": "#86af99",
+                        "surface-dim": "#d9dad7",
+                        "on-tertiary-fixed": "#002114",
+                        "surface-container-low": "#f3f4f0",
+                        "surface-container": "#edeeea",
+                        "background": "#f9faf6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "sm": "12px",
+                        "margin-mobile": "16px",
+                        "xl": "80px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "margin-desktop": "64px",
+                        "lg": "48px",
+                        "base": "8px",
+                        "container-margin": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "button-text": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .meal-card {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .meal-card.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .glass-summary {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+        }
+        .pressable:active {
+            transform: scale(0.98);
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- Top AppBar -->
+<header class="w-full top-0 sticky bg-surface/80 backdrop-blur-md border-b border-surface-variant z-50">
+<div class="flex items-center justify-between px-container-margin py-sm w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary-container" style="font-size: 28px;">restaurant_menu</span>
+<h1 class="font-display-lg text-headline-md text-primary tracking-tight">ChefAI</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container/20 ring-2 ring-secondary-container/50">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCF-MrGMp2VIQyBxCffAv6d7CvOTdsI3pOI3h1POqIieVPc-1R-eGCdSl-yYJjQjy_QxWZPYPzxT8eQ9RwoZrPF4Uf6MpL27zDIk9sQWiAKQ9JTiUy2YIIqrXkl12-A1ZDA01m8WWyVWvGjASIJ5bW5ERvsFFP4wjMhFqWWXi3en8D_LMfMrGSZ9lD7yOwA3lLH1FgUuBFRZwHac5iyryLYFkf_l1cnmI5X8W8R4tHdVy2LpR3WEgNZOtyjjeThPqmLe20VCf_CQ">
+</div>
+</div>
+</header>
+<main class="relative px-container-margin pt-sm max-w-2xl mx-auto">
+<!-- Header Section -->
+<section class="relative z-10 pt-md pb-lg">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-xs tracking-tight">Bon Appétit! Here’s your plan.</h2>
+<p class="text-on-surface-variant font-body-md opacity-80">Your AI-curated menu for a vibrant Thursday.</p>
+</section>
+<!-- Macro Summary -->
+<div class="relative z-20 mb-lg sticky top-[72px]">
+
+</div>
+<!-- Meal Cards List -->
+<div class="relative z-10 flex flex-col gap-sm">
+<!-- Breakfast Card -->
+<div class="meal-card reveal bg-surface-container-lowest rounded-2xl p-sm shadow-sm border border-surface-variant/40 flex gap-sm items-center pressable">
+<div class="w-16 h-16 bg-primary-container/10 rounded-xl flex items-center justify-center text-3xl">
+                    🍳
+                </div>
+<div class="flex-1">
+<span class="font-label-md text-primary-container text-[11px] uppercase tracking-widest mb-1 block">Breakfast</span>
+<h3 class="font-headline-md text-on-surface mb-2 leading-tight">Avocado &amp; Poached Egg Toast</h3>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-container-high px-2 py-1 rounded-lg text-label-md text-[12px] text-on-surface-variant">340 kcal</span>
+<span class="bg-primary-container/5 px-2 py-1 rounded-lg text-label-md text-[12px] text-primary-container">P: 18g</span>
+<span class="bg-secondary-container/20 px-2 py-1 rounded-lg text-label-md text-[12px] text-primary">C: 22g</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+<!-- Lunch Card -->
+<div class="meal-card reveal bg-surface-container-lowest rounded-2xl p-sm shadow-sm border border-surface-variant/40 flex gap-sm items-center pressable" style="transition-delay: 100ms">
+<div class="w-16 h-16 bg-primary-container/10 rounded-xl flex items-center justify-center text-3xl">
+                    🥗
+                </div>
+<div class="flex-1">
+<span class="font-label-md text-primary-container text-[11px] uppercase tracking-widest mb-1 block">Lunch</span>
+<h3 class="font-headline-md text-on-surface mb-2 leading-tight">Quinoa &amp; Roasted Veggie Bowl</h3>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-container-high px-2 py-1 rounded-lg text-label-md text-[12px] text-on-surface-variant">520 kcal</span>
+<span class="bg-primary-container/5 px-2 py-1 rounded-lg text-label-md text-[12px] text-primary-container">P: 24g</span>
+<span class="bg-secondary-container/20 px-2 py-1 rounded-lg text-label-md text-[12px] text-primary">C: 65g</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+<!-- Snack Card -->
+<div class="meal-card reveal bg-surface-container-lowest rounded-2xl p-sm shadow-sm border border-surface-variant/40 flex gap-sm items-center pressable" style="transition-delay: 200ms">
+<div class="w-16 h-16 bg-primary-container/10 rounded-xl flex items-center justify-center text-3xl">
+                    🥜
+                </div>
+<div class="flex-1">
+<span class="font-label-md text-primary-container text-[11px] uppercase tracking-widest mb-1 block">Snack</span>
+<h3 class="font-headline-md text-on-surface mb-2 leading-tight">Greek Yogurt with Almonds</h3>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-container-high px-2 py-1 rounded-lg text-label-md text-[12px] text-on-surface-variant">210 kcal</span>
+<span class="bg-primary-container/5 px-2 py-1 rounded-lg text-label-md text-[12px] text-primary-container">P: 15g</span>
+<span class="bg-secondary-container/20 px-2 py-1 rounded-lg text-label-md text-[12px] text-primary">C: 12g</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+<!-- Dinner Card -->
+<div class="meal-card reveal bg-surface-container-lowest rounded-2xl p-sm shadow-sm border border-surface-variant/40 flex gap-sm items-center pressable" style="transition-delay: 300ms">
+<div class="w-16 h-16 bg-primary-container/10 rounded-xl flex items-center justify-center text-3xl">
+                    🍣
+                </div>
+<div class="flex-1">
+<span class="font-label-md text-primary-container text-[11px] uppercase tracking-widest mb-1 block">Dinner</span>
+<h3 class="font-headline-md text-on-surface mb-2 leading-tight">Grilled Salmon &amp; Asparagus</h3>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-container-high px-2 py-1 rounded-lg text-label-md text-[12px] text-on-surface-variant">442 kcal</span>
+<span class="bg-primary-container/5 px-2 py-1 rounded-lg text-label-md text-[12px] text-primary-container">P: 38g</span>
+<span class="bg-secondary-container/20 px-2 py-1 rounded-lg text-label-md text-[12px] text-primary">C: 8g</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+</div>
+<!-- Detailed Image Section -->
+<section class="mt-xl pb-sm z-10 relative">
+
+
+</section>
+</main>
+<!-- FAB: AI Magic -->
+<button class="fixed right-container-margin bottom-28 w-16 h-16 rounded-2xl bg-primary-container text-white shadow-xl shadow-primary-container/30 flex items-center justify-center active:scale-90 transition-all z-[60] group border border-secondary-container/30">
+<span class="material-symbols-outlined group-hover:rotate-12 transition-transform" data-weight="fill" style="font-size: 32px;">auto_awesome</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter py-xs bg-surface border-t border-surface-variant/50 pb-safe shadow-[0_-4px_24px_rgba(1,45,29,0.08)]">
+<a class="flex flex-col items-center justify-center text-primary-container rounded-xl px-4 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">event_note</span>
+<span class="font-label-md text-[12px] mt-0.5">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-md text-[12px] mt-0.5">Recipes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-[12px] mt-0.5">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple Intersection Observer to reveal cards on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.meal-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Dynamic Progress Bar Animation
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const bar = document.querySelector('.bg-primary-container.w-\\[72\\%\\]');
+                if (bar) bar.style.width = '72%';
+            }, 300);
+        });
+    </script>
+
+
+</body></html>
